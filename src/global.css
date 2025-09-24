@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+
+@theme {
+
+  --color-custom-blue:#191b2e;
+  --color-custom-dark-blue:#0E0F1A;
+  --color-custom-light-blue: #333352;
+
+  --color-success: #0084FF;
+
+  --color-error: #FF0000;
+}
+

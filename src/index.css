@@ -1,1 +1,7 @@
-@import "tailwindcss";
+
+html, body{
+    height: 100vh;
+    background-color: var(--color-custom-blue);
+    color: white;
+}
+
