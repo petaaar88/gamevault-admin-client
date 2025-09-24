@@ -4,6 +4,7 @@ import GamesPage from './pages/GamesPage';
 import MainLayout from './layouts/MainLayout';
 import { GameProvider } from './context/GameContext';
 import ImagesPage from './pages/ImagesPage';
+import AddGamePage from './pages/AddGamePage';
 
 function App() {
 
@@ -11,7 +12,7 @@ function App() {
     createRoutesFromElements(
       <Route element={<MainLayout/>}>
         <Route path='/' element={<GamesPage/>}/>
-        <Route path='/add-game' element={<p>Dodaj igru</p>}/>
+        <Route path='/add-game' element={<AddGamePage/>}/>
         <Route path='/add-images/:id' element={<ImagesPage/>}/>
       </Route>
     )

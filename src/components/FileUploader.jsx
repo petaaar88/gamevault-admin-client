@@ -2,9 +2,9 @@ import {  useEffect } from "react"
 import { AlertCircleIcon, PaperclipIcon, UploadIcon, XIcon } from "lucide-react"
 import { formatBytes, useFileUpload, } from "../hooks/useFileUpload"
 
-const  FileUploader = ({accepts, setNewData, itemName}) => {
+const  FileUploader = ({accepts, setNewData, itemName, maxFileSize}) => {
 
-  const maxSize = 10 * 1024 * 1024 // 10MB default
+  const maxSize = !maxFileSize ? 10 * 1024 * 1024 : maxFileSize; // 10MB default
 
   const [
     { files, isDragging, errors },
@@ -48,7 +48,7 @@ const  FileUploader = ({accepts, setNewData, itemName}) => {
         onDragOver={handleDragOver}
         onDrop={handleDrop}
         data-dragging={isDragging || undefined}
-        className="shadow-lg bg-custom-light-blue hover:bg-success dark:bg-dark-gray border-input data-[dragging=true]:bg-gray-600 has-[input:focus]:border-ring has-[input:focus]:ring-ring/50 flex min-h-40 flex-col items-center justify-center rounded-lg  p-4 transition-colors has-disabled:pointer-events-none has-disabled:opacity-50 has-[input:focus]:ring-[3px] cursor-pointer"
+        className="shadow-lg bg-custom-dark-blue border-2 border-custom-light-blue hover:bg-success dark:bg-dark-gray border-input data-[dragging=true]:bg-gray-600 has-[input:focus]:border-ring has-[input:focus]:ring-ring/50 flex min-h-40 flex-col items-center justify-center rounded-lg  p-4 transition-colors has-disabled:pointer-events-none has-disabled:opacity-50 has-[input:focus]:ring-[3px] cursor-pointer"
       >
         <input
           {...getInputProps()}

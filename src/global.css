@@ -12,3 +12,4 @@
   --color-error: #FF0000;
 }
 
+::-webkit-calendar-picker-indicator { filter: invert(1); }
