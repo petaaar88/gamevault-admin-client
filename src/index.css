@@ -4,4 +4,6 @@ html, body{
     background-color: var(--color-custom-blue);
     color: white;
 }
-
+#root{
+    height: 100%;
+}
