@@ -1,12 +1,19 @@
 import { useEffect } from "react";
 import useFetch from "../hooks/useFetch";
 import Game from "./Game";
+import { useAuth } from "../context/AuthContext";
 
 const AllGames = () => {
     const {fetchData, data, loading, error, response } = useFetch();
+    const {accessToken} = useAuth();
     
     useEffect(()=>{
-        fetchData(import.meta.env.VITE_API_URL + "games?page=1&limit=25");
+        fetchData(import.meta.env.VITE_API_URL + "games?page=1&limit=25",{
+          headers: {
+            'Authorization': `Bearer ${accessToken}`, 
+            'Content-Type': 'application/json' 
+          }
+        });
 
     }, []);
   return (

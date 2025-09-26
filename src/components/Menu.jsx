@@ -1,13 +1,23 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 const Menu = () => {
   const [open, setOpen] = useState(false);
+  const {handleLogout} = useAuth();
+  const navigator = useNavigate();
 
   const linkClass = ({ isActive }) =>
     `pb-1 text-2xl border-b-2 ${
       isActive ? "border-[var(--color-success)]" : "border-transparent"
     } hover:border-[var(--color-success)] transition`;
+
+
+    const handleLogoutButton = () =>{
+
+      handleLogout();
+      navigator("/login");
+    }
 
   return (
     <nav className="text-white ">
@@ -32,7 +42,7 @@ const Menu = () => {
 
           {/* Logout */}
           <div>
-          <button className="px-4 py-1 rounded-lg bg-[var(--color-error)] hover:opacity-90 transition text-md cursor-pointer">
+          <button onClick={handleLogoutButton} className="px-4 py-1 rounded-lg bg-[var(--color-error)] hover:opacity-90 transition text-md cursor-pointer">
             Logout
           </button>
 

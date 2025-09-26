@@ -10,22 +10,19 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
 
-  useEffect(() => {
-
-    refreshToken().finally(() => setLoading(false));
-  }, []);
-
   const handleLogin = async (credentials) => {
     setIsError(false);
+    setLoading(true);
 
     if (!credentials.username || !credentials.password) {
       setIsError(true);
+      setLoading(false);
       return false;
     }
     credentials.username = credentials.username.trim();
 
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/login`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -34,6 +31,7 @@ export const AuthProvider = ({ children }) => {
         body: JSON.stringify(credentials)
       });
 
+
       if (!response.ok) {
         setIsError(true);
         return false;
@@ -41,70 +39,37 @@ export const AuthProvider = ({ children }) => {
 
       const data = await response.json();
 
-      try {
-
-        let decodedToken = jwtDecode(data.accessToken);
-
-        setUser({id:decodedToken.id,role:decodedToken.role})
-        setAccessToken(data.accessToken);
-        setIsError(false);
-        return false;
-
-      } catch (error) {
-        console.error("Error while decoding token")
-
-      }
-
-      return true;
-
-    } catch (error) {
-      console.error("Login error:", error);
-      setIsError(true);
-      return false;
-    }
-  };
-
-  const refreshToken = async () => {
-    try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/api/refresh`, {
-        method: "POST",
-        credentials: 'include',
-      });
-
-      if (!response.ok) {
-        console.log("Refresh token failed!!!");
-        setAccessToken(null);
+      if(data.role != "ADMIN"){
+        setIsError(true);
+        setLoading(false);
         return;
       }
 
-      const data = await response.json();
+      setUser({id:data.id, username:data.username});
 
-      try {
+      setAccessToken(data.token);
 
-        let decodedToken = jwtDecode(data.accessToken);
-
-        setUser({id:decodedToken.id,role:decodedToken.role})
-        setAccessToken(data.accessToken);
-        setIsError(false);
-        return false;
-
-      } catch (error) {
-        console.error("Error while decoding token")
-
-      }
-
+      setLoading(false);
+      return true;
+      
     } catch (error) {
-      console.error("Refresh error:", error);
-      setAccessToken(null);
+      console.error("Login error:", error);
+      setIsError(true);
+      setLoading(false);
+      return false;
     }
+
   };
 
   const handleLogout = async() =>{
 
     try{
-      const response = await fetch(import.meta.env.VITE_API_URL + '/api/logout', {
-        method: "POST",
+      const response = await fetch(import.meta.env.VITE_API_URL + `logout/${user.id}`, {
+        method: "DELETE",
         credentials: "include",
+        headers:{
+          "Authorization":`Bearer ${accessToken}`
+        }
       });
 
       if(!response.ok)

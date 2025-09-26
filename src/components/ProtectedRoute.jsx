@@ -1,17 +1,18 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../contexts/AuthContext";
-import LoadingPage from "../pages/LoadingPage/LoadingPage";
+import { useAuth } from "../context/AuthContext";
+import LoadingPage from "../pages/LoadingPage";
 
 const ProtectedRoute = ({ children }) => {
   const { accessToken, loading } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!loading && !accessToken) {
+    
+    if (!accessToken) {
       navigate("/login", { replace: true });
     }
-  }, [accessToken, loading, navigate]);
+  }, [accessToken, navigate]);
 
   if (loading) {
     return <LoadingPage/>; 

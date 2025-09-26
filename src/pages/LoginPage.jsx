@@ -2,12 +2,17 @@ import { useState } from "react"
 import HideIcon from "../assets/hideIcon.png";
 import ShowIcon from "../assets/showIcon.png";
 import { Alert, Snackbar } from "@mui/material";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 
 const LoginPage = () => {
 
+    const navigator = useNavigate();
+
     const [showPassword, setShowPassword] = useState(false);
     const [open, setOpen] = useState(false);
+    const {handleLogin} = useAuth();
     const [credentials, setCredentials] = useState({
         username: "",
         password:""
@@ -21,20 +26,32 @@ const LoginPage = () => {
     }
 
 
-    const handleOnSubmit = (e) =>{
+    const handleOnSubmit = async(e) =>{
         e.preventDefault();
 
         
 
         if(credentials.username.trim() == 0 && credentials.password.trim() == 0){
             setOpen(true);
-            setErrorMessage("Invalid Data")
+            setErrorMessage("Invalid Data");
+            return;
         }   
+
+        const success = await handleLogin(credentials);
+          
+          if(!success){
+            setOpen(true);
+            setErrorMessage("Invalid Data");
+            return;
+          }
+        
 
         setCredentials({
             username:"",
             password:""
-        })
+        });
+
+        navigator("/games",{replace:true});
     }
 
   return (
