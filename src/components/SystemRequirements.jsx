@@ -4,7 +4,7 @@ import SystemRequirementsForm from "./SystemRequirementsForm"
 
 const SystemRequirements = ({systemRequirements}) => {
   return (
-    <div className="mt-10">
+    <div className="mt-10 mb-10">
         <h2 className="text-3xl mb-7">System Requirements</h2>
         <div className="flex justify-between gap-17">
           <div>

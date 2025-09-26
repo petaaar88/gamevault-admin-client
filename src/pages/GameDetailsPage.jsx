@@ -6,6 +6,7 @@ import SystemRequirements from "../components/SystemRequirements"
 import useFetch from "../hooks/useFetch"
 import { useParams } from "react-router-dom"
 import { useAuth } from "../context/AuthContext"
+import Images from "../components/Images"
 
 const GameDetailsPage = () => {
 
@@ -29,9 +30,10 @@ const GameDetailsPage = () => {
         {
             !loading &&
             <>
-            <GameDetails title={data?.title} developer={data?.developer} description={data?.description}/>
+                <GameDetails title={data?.title} developer={data?.developer} description={data?.description}/>
                 <Genres genres={data?.genres} />
                 <SystemRequirements systemRequirements={data?.systemRequirements}/>
+                <Images/>
                 <GameActions/>
             </>
         }

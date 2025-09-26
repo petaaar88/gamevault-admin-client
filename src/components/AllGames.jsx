@@ -22,6 +22,7 @@ const AllGames = () => {
         {data && data.resoult.map(game =>
             <Game key={game.id} game={game}/>
         )}
+        {data?.resoult.length == 0 && <p className="text-xl text-gray-400">No Games</p>}
         {error && <p>{JSON.stringify(response)}</p>}
     </div>
   )

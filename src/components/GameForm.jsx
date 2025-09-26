@@ -2,8 +2,11 @@ import { useState } from "react"
 import FileUploader from "./FileUploader";
 import { Alert, Snackbar } from "@mui/material";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const GameForm = () => {
+
+    const navigator =  useNavigate();
     const [data, setData] = useState({
         title: "",
         description: "",
@@ -50,7 +53,7 @@ const GameForm = () => {
             });
 
             if(response.ok){
-                console.log("Uspesno dotaot");
+                navigator("/")
                 
             }
         }

@@ -10,9 +10,9 @@ const SystemRequirementsForm = ({type}) => {
     const[data, setData] = useState({
         cpu: "",
         gpu: "",
-        ram:null,
-        expectedStorage:null,
-        storage:null,
+        ram:"",
+        expectedStorage:"",
+        storage:"",
         operatingSystem:""
     });
 
@@ -34,9 +34,9 @@ const SystemRequirementsForm = ({type}) => {
         if (!data.cpu.trim() || 
             !data.gpu.trim() || 
             !data.operatingSystem.trim() ||
-            data.ram <= 0 || 
-            data.expectedStorage <= 0 || 
-            data.storage <= 0) {
+            Number(data.ram) <= 0 || 
+            Number(data.expectedStorage) <= 0 || 
+            Number(data.storage) <= 0) {
             setErrorMessage("Invalid Data");
             setOpen(true);
             setLoading(false);
@@ -57,6 +57,8 @@ const SystemRequirementsForm = ({type}) => {
                 throw Error("Invalid Data");
 
             setLoading(false);
+            console.log( response);
+            
 
             navigator("/");
             setTimeout(() => {
@@ -119,11 +121,3 @@ const SystemRequirementsForm = ({type}) => {
 }
 
 export default SystemRequirementsForm
-
-
-    // "cpu":"Intel",
-    // "gpu":"RAdeo",
-    // "ram":12,
-    // "expectedStorage":123,
-    // "storage":12,
-    // "operatingSystem":"Windows 11"
