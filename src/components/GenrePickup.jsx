@@ -27,7 +27,6 @@ const handleClick = async () => {
     setDisableAction(true);
 
     try {
-        // Dodaj više debugovanja
         for (let i = 0; i < selectedGenres.length; i++) {
             const selectedGenre = selectedGenres[i];
             const url = `${import.meta.env.VITE_API_URL}games/${id}/genres/${selectedGenre.id}`;

@@ -1,8 +1,12 @@
 import { useState } from "react"
 import { useAuth } from "../context/AuthContext";
 import { Alert, Snackbar } from "@mui/material";
+import { useNavigate, useParams } from "react-router-dom";
 
-const SystemRequirementsForm = () => {
+const SystemRequirementsForm = ({type}) => {
+
+    const {id} = useParams();
+    const navigator =  useNavigate();
     const[data, setData] = useState({
         cpu: "",
         gpu: "",
@@ -22,27 +26,57 @@ const SystemRequirementsForm = () => {
         setOpen(false);
     }
 
-    const handleOnSubmit = (e) =>{
+    const handleOnSubmit = async(e) =>{
         e.preventDefault();
 
-        if (!data.cpu.trim() || !data.gpu.trim() || !data.operatingSystem.trim()) {
+        setLoading(true);
+
+        if (!data.cpu.trim() || 
+            !data.gpu.trim() || 
+            !data.operatingSystem.trim() ||
+            data.ram <= 0 || 
+            data.expectedStorage <= 0 || 
+            data.storage <= 0) {
             setErrorMessage("Invalid Data");
             setOpen(true);
+            setLoading(false);
             return;
         }
 
-        if (data.ram === 0 || data.expectedStorage === 0 || data.storage === 0) {
-            setOpen(true);
-            setErrorMessage("Invalid Data");
-            return;
+        try{
+            const response = await fetch(import.meta.env.VITE_API_URL + `games/${id}/system-requirements?type=${type}`,{
+                method: "POST",
+                headers:{
+                    'Authorization':`Bearer ${accessToken}`,
+                    'Content-Type':"application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if(!response.ok)
+                throw Error("Invalid Data");
+
+            setLoading(false);
+
+            navigator("/");
+            setTimeout(() => {
+                navigator(`/game-details/${id}`);
+            }, 100);
+
         }
+        catch(error){
+            setErrorMessage(error);
+            setOpen(true);
+            setLoading(false);
+
+        }
+        
 
     }
 
   return (
     <div className="mt-5">
 
-        <h2 className="text-2xl mb-2">System Requirements</h2>
         <form onSubmit={handleOnSubmit}>
             <div className="mb-4">
                 <label className="block mb-1 text-xl">CPU</label>

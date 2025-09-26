@@ -31,7 +31,7 @@ const GameDetailsPage = () => {
             <>
             <GameDetails title={data?.title} developer={data?.developer} description={data?.description}/>
                 <Genres genres={data?.genres} />
-                <SystemRequirements/>
+                <SystemRequirements systemRequirements={data?.systemRequirements}/>
                 <GameActions/>
             </>
         }
