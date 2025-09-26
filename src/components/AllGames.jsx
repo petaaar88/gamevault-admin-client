@@ -8,7 +8,7 @@ const AllGames = () => {
     const {accessToken} = useAuth();
     
     useEffect(()=>{
-        fetchData(import.meta.env.VITE_API_URL + "games?page=1&limit=25",{
+        fetchData(import.meta.env.VITE_API_URL + "games/unpublished?page=1&limit=25",{
           headers: {
             'Authorization': `Bearer ${accessToken}`, 
             'Content-Type': 'application/json' 
