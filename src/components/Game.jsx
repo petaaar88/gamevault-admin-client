@@ -1,16 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import DevIcon from "../assets/developerIcon.png";
-import { useGame } from "../context/GameContext";
 import NoImage from "../assets/image_not_available.png";
 
 const Game = ({game}) => {
 
    const navigator = useNavigate();
-   const {setGame} = useGame();
 
     const handleClick = () =>{
-        setGame({id: game.id, title: game.title, developer: game.developer});
-        navigator(`/add-images/${game.id}`)
+        navigator(`/game-details/${game.id}`)
     }
 
   return (

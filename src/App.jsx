@@ -2,12 +2,11 @@ import './App.css'
 import { createBrowserRouter,createRoutesFromElements, Navigate, Route, RouterProvider } from 'react-router-dom'
 import GamesPage from './pages/GamesPage';
 import MainLayout from './layouts/MainLayout';
-import { GameProvider } from './context/GameContext';
-import ImagesPage from './pages/ImagesPage';
 import AddGamePage from './pages/AddGamePage';
 import LoginPage from './pages/LoginPage';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from "./components/ProtectedRoute";
+import GameDetailsPage from './pages/GameDetailsPage';
 
 function App() {
 
@@ -18,7 +17,7 @@ function App() {
         <Route element={<ProtectedRoute><MainLayout/></ProtectedRoute>}>
           <Route path='/' element={<GamesPage/>}/>
           <Route path='/add-game' element={<AddGamePage/>}/>
-          <Route path='/add-images/:id' element={<ImagesPage/>}/>
+          <Route path='/game-details/:id' element={<GameDetailsPage/>}/>
         </Route>
         <Route path='*' element={<Navigate to={"/"}/>}/>
       </Route>
@@ -27,9 +26,7 @@ function App() {
 
   return (
     <AuthProvider>
-      <GameProvider>
         <RouterProvider router={router}/>
-      </GameProvider>
     </AuthProvider>
   )
 }
