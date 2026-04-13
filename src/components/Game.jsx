@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import DevIcon from "../assets/developerIcon.png";
-import NoImage from "../assets/image_not_available.png";
+import NoImage from "../assets/Image_not_available.png";
 
 const Game = ({game}) => {
 
